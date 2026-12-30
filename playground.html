@@ -23,6 +23,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link id="hljs-light" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/foundation.min.css" media="(prefers-color-scheme: light)">
+    <link id="hljs-dark" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/monokai-sublime.min.css" media="(prefers-color-scheme: dark)">
 
     <style>
       /* Only editor internals live here: a transparent <textarea> must line up
@@ -77,84 +79,7 @@
     <link rel="stylesheet" href="./assets/remixicon/remixicon.css" />
     <link rel="stylesheet" href="./assets/showcase.css" />
   <link rel="stylesheet" href="assets/font.css">  <script src="./dist/atomattr.min.js"></script>
-<script src="./assets/starters.js"></script><script src="./assets/atomattr-icons/atomattr-icons.js"></script>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-html,body,h1,h2,h3{font-family:Geist,system-ui,sans-serif!important}
-:root:not(.dark) body,:root:not(.dark) #pg-toolbar{background:#fff!important}
-#pg-toolbar{padding-top:10px;padding-bottom:10px}
-#pg-toolbar button,#pg-layout-seg,[id^="dd-"] button{border-radius:99px!important}
-#pg-run{background:#18181b!important;padding-left:18px!important;padding-right:18px!important}
-.dark #pg-run{background:#fafafa!important;color:#18181b!important}
-</style>
-<style>#pg-editor-pane[data-code="light"]{--bg:#ffffff;--fg:#1f2328;--tag:#cf222e;--attr:#8250df;--str:#0a7f52;--com:#6e7781;--kw:#0550ae}#pg-editor-pane[data-code="solar"]{--bg:#fdf6e3;--fg:#586e75;--tag:#268bd2;--attr:#b58900;--str:#2aa198;--com:#93a1a1;--kw:#d33682}#pg-editor-pane[data-code="onedark"]{--bg:#282c34;--fg:#abb2bf;--tag:#e06c75;--attr:#d19a66;--str:#98c379;--com:#7f848e;--kw:#c678dd}#pg-editor-pane[data-code="dracula"]{--bg:#282a36;--fg:#f8f8f2;--tag:#ff79c6;--attr:#50fa7b;--str:#f1fa8c;--com:#7c8ac0;--kw:#bd93f9}#pg-editor-pane[data-code="night"]{--bg:#0d1117;--fg:#e6edf3;--tag:#7ee787;--attr:#79c0ff;--str:#a5d6ff;--com:#8b949e;--kw:#ff7b72}
-#pg-statusbar{display:none!important}
-#pg-toolbar{min-height:64px!important;padding:10px 16px!important;border-bottom:1px solid #e4e4e7!important}
-#pg-toolbar>div:last-child{gap:8px}
-#pg-toolbar>div:last-child button{height:38px!important;min-width:38px;border:1px solid #e4e4e7!important;background:#fff!important;border-radius:12px!important;box-shadow:none!important;color:#3f3f46!important;font:600 13px Geist,sans-serif;display:inline-flex;align-items:center;justify-content:center;gap:6px;cursor:pointer}
-#pg-layout-seg{background:#f4f4f5!important;border-radius:14px!important;padding:3px!important;height:38px;box-sizing:border-box}
-#pg-toolbar #pg-layout-seg button{height:30px!important;min-width:32px;border:0!important;background:transparent!important}
-#pg-toolbar #pg-layout-seg button[aria-pressed=true]{background:#fff!important;box-shadow:0 1px 3px rgba(0,0,0,.12)!important}
-#pg-toolbar #pg-run{background:#18181b!important;border-color:#18181b!important;color:#fff!important;padding:0 18px!important}
-#pg-toolbar #pg-console-btn,#pg-toolbar #pg-tips-btn{font-size:0;padding:0!important}#pg-console-btn i,#pg-tips-btn i{font-size:17px!important}#pg-console-btn [data-badge-err],#pg-console-btn [data-badge-warn]{font-size:10px}
-#pg-state{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:#71717a;margin-right:8px;white-space:nowrap}
-@media(max-width:1279px){#pg-state #pg-status{display:none}}
-#ct{position:relative}#pg-toolbar #ct-btn{padding:0 12px!important}
-#ct-menu{position:absolute;right:0;top:46px;z-index:80;width:210px;background:#fff;border:1px solid #e4e4e7;border-radius:16px;padding:6px;box-shadow:0 16px 40px rgba(0,0,0,.14)}
-#pg-toolbar #ct-menu button{width:100%;justify-content:flex-start;border:0!important;background:transparent!important;gap:10px;padding:0 10px!important}
-#pg-toolbar #ct-menu button:hover,#pg-toolbar #ct-menu button:focus-visible,#pg-toolbar #ct-menu button[aria-selected=true]{background:#f4f4f5!important}
-#ct-menu s{width:18px;height:18px;border-radius:6px;border:1px solid #d4d4d8;text-decoration:none}
-@media(min-width:1024px){#pg-workspace{padding:12px!important;background:#f4f4f5}#pg-editor-pane,#pg-preview-pane{border:1px solid #e4e4e7!important;border-radius:20px!important;overflow:hidden;background:#fff}#pg-divider{background:transparent!important;border:0!important;min-width:10px;min-height:10px}}
-#pg-editor-pane[data-code]{background:var(--bg)!important;color:var(--fg)!important}
-#pg-editor-pane[data-code] #pg-ed-body,#pg-editor-pane[data-code] .pg-gutter,#pg-editor-pane[data-code] #pg-ed-body code{color:var(--fg)!important}
-#pg-editor-pane[data-code] .pg-ta{caret-color:var(--fg)}
-#pg-editor-pane[data-code] :is(.hljs-tag,.hljs-punctuation){color:var(--fg)!important}
-#pg-editor-pane[data-code] :is(.hljs-name,.hljs-selector-tag,.hljs-selector-class,.hljs-selector-id,.hljs-title){color:var(--tag)!important}
-#pg-editor-pane[data-code] :is(.hljs-attr,.hljs-attribute,.hljs-property,.hljs-built_in,.hljs-variable){color:var(--attr)!important}
-#pg-editor-pane[data-code] :is(.hljs-string,.hljs-regexp){color:var(--str)!important}
-#pg-editor-pane[data-code] :is(.hljs-comment,.hljs-meta){color:var(--com)!important}
-#pg-editor-pane[data-code] :is(.hljs-keyword,.hljs-literal,.hljs-number,.hljs-type){color:var(--kw)!important}
-#pg-editor-pane[data-dark] button{background:transparent!important;color:var(--fg)!important}#pg-editor-pane[data-dark]>div{border-color:rgba(255,255,255,.12)!important}
-.dark #pg-toolbar,.dark #ct-menu,.dark #pg-toolbar>div:last-child button{background:#09090b!important;color:#e4e4e7!important;border-color:#27272a!important}
-.dark #pg-workspace{background:#000}.dark #pg-editor-pane,.dark #pg-preview-pane{border-color:#27272a!important;background:#09090b}
-.dark #pg-layout-seg{background:#18181b!important}.dark #pg-toolbar #pg-layout-seg button[aria-pressed=true],.dark #pg-toolbar #ct-menu button[aria-selected=true]{background:#27272a!important}.dark #pg-toolbar #pg-run{background:#fafafa!important;color:#18181b!important}
-@media(max-width:1023px){#pg-state,#pg-toolbar #pg-console-btn,#pg-toolbar #pg-tips-btn,#ct-name,#ct-btn .ri-arrow-down-s-line{display:none!important}#pg-toolbar #pg-run b{display:none}#pg-toolbar{padding:8px 10px!important}#pg-toolbar>div:last-child{gap:6px}}
-</style><style>
-#pg-toolbar{min-height:60px!important;padding:10px 14px!important}
-#pg-toolbar>div:first-child{gap:10px}#pg-toolbar>div:first-child>span{display:none!important}
-#pg-toolbar>div:last-child{gap:4px!important}
-#pg-toolbar>div:last-child>button,#dd-example>button{width:38px!important;height:38px!important;padding:0!important;border:0!important;border-radius:999px!important;background:transparent!important;cursor:pointer}
-#pg-toolbar>div:last-child>button:hover,#dd-example>button:hover,#dd-example>button[aria-expanded=true]{background:#f4f4f5!important}
-#pg-toolbar #pg-run{background:#18181b!important;margin-left:6px}#pg-toolbar #pg-run:hover{background:#3f3f46!important}
-#pg-layout-seg,#pg-toolbar #pg-layout-seg button{border-radius:999px!important}
-#dd-example,#pg-editor-pane #dd-lang{display:block!important}
-#dd-example>button{display:flex;align-items:center;justify-content:center}#dd-example>button>*{display:none!important}
-#dd-example>button::after{content:"";width:18px;height:12px;border-block:2px solid currentColor;background:linear-gradient(currentColor 0 0) center/100% 2px no-repeat;box-sizing:border-box}
-#dd-example [role=listbox]{min-width:240px!important;max-height:min(70vh,520px)!important}
-#dd-example [role=listbox]::before{content:"Templates";display:block;padding:8px 12px;font:600 12px Geist,sans-serif;color:#71717a}
-#dd-lang [role=listbox],#dd-example [role=listbox]{border:1px solid #e4e4e7!important;border-radius:16px!important;padding:6px!important}
-#dd-lang [role=option],#dd-example [role=option]{border-radius:10px!important;padding-top:9px!important;padding-bottom:9px!important}
-#dd-example [role=option]:hover{background:#f4f4f5!important}
-#pg-editor-pane [data-tab=code]{display:none!important}
-#pg-editor-pane #dd-lang>button{height:40px!important;background:transparent!important;color:inherit!important;border:0!important;border-bottom:2px solid transparent!important;border-radius:0!important;padding:0 2px!important;gap:6px;font:600 13px Geist,sans-serif!important;opacity:.65;cursor:pointer}
-#pg-editor-pane:has([data-tab=code][aria-selected=true]) #dd-lang>button{opacity:1;border-bottom-color:#6366f1!important}
-#dd-lang>button>span[text=muted]{display:none!important}
-#pg-editor-pane #dd-lang [role=listbox]{background:var(--bg,#fff)!important;color:var(--fg,#18181b);border-color:rgba(127,127,127,.3)!important}
-#pg-editor-pane #dd-lang [role=option]{color:inherit!important}#pg-editor-pane #dd-lang [role=option]:hover{background:rgba(127,127,127,.2)!important}
-#pg-editor-pane #ct button{display:inline-flex;align-items:center;gap:6px;border:0!important;cursor:pointer;font:600 12px Geist,sans-serif}
-#pg-editor-pane #ct-btn{height:30px;padding:0 10px;border-radius:999px;background:rgba(127,127,127,.14)!important;color:inherit}
-#pg-editor-pane #ct-menu{top:36px;background:var(--bg,#fff)!important;color:var(--fg,#18181b);border:1px solid rgba(127,127,127,.3)!important}
-#pg-editor-pane #ct-menu button{width:100%;height:34px;padding:0 8px;border-radius:9px;background:transparent!important;color:inherit!important}
-#pg-editor-pane #ct-menu button:hover,#pg-editor-pane #ct-menu button:focus-visible,#pg-editor-pane #ct-menu button[aria-selected=true]{background:rgba(127,127,127,.2)!important}
-.dark #dd-example>button:hover,.dark #pg-toolbar>div:last-child>button:hover,.dark #dd-example [role=option]:hover{background:#18181b!important;color:#e4e4e7!important}.dark #pg-toolbar #pg-run{background:#fafafa!important}
-@media(min-width:1024px){#pg-layout-seg{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}}
-@media(max-width:1023px){
-#pg-rail{display:none!important}
-#pg-toolbar{padding:8px 10px!important}
-#pg-toolbar #pg-reset{display:inline-flex!important}
-#ct-name{display:none!important}#pg-editor-pane #ct-btn .ri-arrow-down-s-line{display:inline!important}
-}
-</style></head>
+</head>
 
   <body bg="#fff" dark-bg="grey-950" text="text" min-h="screen">
     <main class="page-shell">
@@ -164,20 +89,17 @@ html,body,h1,h2,h3{font-family:Geist,system-ui,sans-serif!important}
         <!-- ================= Toolbar ================= -->
         <div id="pg-toolbar" display="flex" items="center" justify="between" gap="2" px="3" py="2" border-b="1px" border-color="gray-100" dark-border-color="gray-900" position="relative" z="30" style="min-height:52px;flex:none;">
           <div display="flex" items="center" gap="2" style="min-width:0;">
-            <div id="dd-example" data-m="desktop" data-d="block" position="relative"></div><a href="./index.html" display="flex" items="center" gap="2.5" text="text" text-decoration="none" aria-label="Atomattr homepage">
+            <a href="./index.html" display="flex" items="center" gap="2.5" text="text" text-decoration="none" aria-label="Atomattr homepage">
               <img src="./assets/images/logo.png" alt="Atomattr" h="6" dark-display="none" display="flex">
               <img src="./assets/images/logo.dark.png" alt="Atomattr" h="6" dark-display="flex" display="none">
             </a>
             <span data-m="desktop" data-d="block" w="1px" h="6" bg="gray-200" dark-bg="gray-800"></span>
-            
-            
+            <div id="dd-lang" data-m="desktop" data-d="block" position="relative"></div>
+            <div id="dd-example" data-m="desktop" data-d="block" position="relative"></div>
           </div>
 
           <div display="flex" items="center" gap="2">
-            <span id="pg-state" display="inline-flex" items="center" gap="1.5" role="status" aria-live="polite">
-              <span id="pg-dot" w="2" h="2" rounded="full" bg="#9ca3af" style="display:inline-block;"></span>
-              <span id="pg-status" text="text">Starting…</span>
-            </span><div id="pg-layout-seg" data-m="desktop" data-d="flex" display="flex" items="center" gap="1" bg="gray-100" dark-bg="gray-900" rounded="md" p="1" role="group" aria-label="Workspace layout">
+            <div id="pg-layout-seg" data-m="desktop" data-d="flex" display="flex" items="center" gap="1" bg="gray-100" dark-bg="gray-900" rounded="md" p="1" role="group" aria-label="Workspace layout">
               <button type="button" data-layout="split" title="Side by side" aria-label="Side-by-side view" aria-pressed="true" display="flex" items="center" justify="center" bg="#fff" dark-bg="gray-800" text="primary" w="8" h="8" rounded="md" cursor="pointer"><i class="ri-layout-column-line" font-size="15"></i></button>
               <button type="button" data-layout="stacked" title="Stacked" aria-label="Stacked view" aria-pressed="false" display="flex" items="center" justify="center" bg="transparent" text="muted" w="8" h="8" rounded="md" cursor="pointer"><i class="ri-layout-row-line" font-size="15"></i></button>
               <button type="button" data-layout="editor" title="Editor only" aria-label="Editor only" aria-pressed="false" display="flex" items="center" justify="center" bg="transparent" text="muted" w="8" h="8" rounded="md" cursor="pointer"><i class="ri-code-s-slash-line" font-size="15"></i></button>
@@ -186,12 +108,8 @@ html,body,h1,h2,h3{font-family:Geist,system-ui,sans-serif!important}
 
             <span data-m="desktop" data-d="block" w="1px" h="6" bg="gray-200" dark-bg="gray-800" mx="1"></span>
 
-            <button id="pg-console-btn" type="button" title="Show console" aria-label="Show console" display="flex" items="center" gap="1.5" bg="transparent" text="muted" px="2" h="6" rounded="md" font-size="xs" cursor="pointer" hover-bg="primary/10">
-              <i class="ri-terminal-box-line" font-size="14"></i>Console
-              <span data-badge-err display="none" bg="#dc2626" text="white" px="1.5" rounded="md" style="font-size:10px;line-height:16px;"></span>
-              <span data-badge-warn display="none" bg="#d97706" text="white" px="1.5" rounded="md" style="font-size:10px;line-height:16px;"></span>
-            </button><button id="pg-tips-btn" type="button" title="Tips and shortcuts" aria-label="Show tips" display="flex" items="center" gap="1.5" bg="transparent" text="muted" px="2" h="6" rounded="md" font-size="xs" cursor="pointer" hover-bg="primary/10">
-              <i class="ri-lightbulb-line" font-size="14"></i>Tips
+            <button id="pg-run" type="button" title="Run (Ctrl/⌘ + Enter)" aria-label="Run preview" display="flex" items="center" gap="1.5" bg="primary" text="white" px="3" h="9" rounded="md" font-size="sm" font-weight="600" cursor="pointer">
+              <i class="ri-play-fill" font-size="15"></i>
             </button>
             <button id="pg-reset" type="button" data-m="desktop" data-d="flex" title="Reset to example" aria-label="Reset to example" display="flex" items="center" justify="center" bg="gray-100" border="0" text="muted" w="9" h="9" rounded="md" cursor="pointer" hover-bg="primary/10" dark-bg="gray-900">
               <i class="ri-restart-line" font-size="16"></i>
@@ -201,8 +119,6 @@ html,body,h1,h2,h3{font-family:Geist,system-ui,sans-serif!important}
             </button>
             <button type="button" aria-label="Toggle color theme" title="Toggle site color theme" data-color-toggle bg="gray-100" border="0" text="text" w="9" h="9" rounded="md" display="flex" items="center" justify="center" cursor="pointer" dark-bg="gray-900">
               <i class="ri-contrast-line" font-size="18" data-color-toggle-icon></i>
-            </button><button id="pg-run" type="button" title="Run (Ctrl/⌘ + Enter)" aria-label="Run preview" display="flex" items="center" gap="1.5" bg="primary" text="white" px="3" h="9" rounded="md" font-size="sm" font-weight="600" cursor="pointer">
-              <i class="ri-play-fill" font-size="15"></i>
             </button>
           </div>
         </div>
@@ -224,11 +140,11 @@ html,body,h1,h2,h3{font-family:Geist,system-ui,sans-serif!important}
             <div id="pg-editor-pane" display="flex" flex-col style="min-width:0;min-height:0;">
               <div display="flex" items="center" justify="between" gap="2" px="4" border-b="1px" border-color="gray-100" dark-border-color="gray-900" position="relative" z="20" style="min-height:42px;flex:none;">
                 <div display="flex" gap="5" role="tablist" aria-label="Source files">
-                  <div id="dd-lang" data-m="desktop" data-d="block" position="relative"></div><button type="button" role="tab" data-tab="code" aria-selected="true" display="flex" items="center" gap="1.5" bg="transparent" text="primary" border-b="2px" border-color="primary" pt="3" pb="2.5" font-size="sm" font-weight="600" cursor="pointer"><i id="pg-tab-icon" class="ri-html5-line" font-size="15"></i><span id="pg-tab-label">HTML</span></button>
+                  <button type="button" role="tab" data-tab="code" aria-selected="true" display="flex" items="center" gap="1.5" bg="transparent" text="primary" border-b="2px" border-color="primary" pt="3" pb="2.5" font-size="sm" font-weight="600" cursor="pointer"><i id="pg-tab-icon" class="ri-html5-line" font-size="15"></i><span id="pg-tab-label">HTML</span></button>
                   <button type="button" role="tab" data-tab="css" aria-selected="false" display="flex" items="center" gap="1.5" bg="transparent" text="muted" border-b="2px" border-color="transparent" pt="3" pb="2.5" font-size="sm" font-weight="600" cursor="pointer"><i class="ri-css3-line" font-size="15"></i>CSS</button>
                 </div>
                 <div display="flex" items="center" gap="2">
-                  <div id="ct" data-nosnip><button type="button" id="ct-btn" aria-haspopup="listbox" aria-expanded="false" aria-label="Code theme"><i class="ri-palette-line"></i><span id="ct-name">Auto</span><i class="ri-arrow-down-s-line"></i></button><div id="ct-menu" role="listbox" aria-label="Code theme" hidden></div></div><button id="pg-wrap-btn" type="button" title="Word wrap" aria-label="Toggle word wrap" aria-pressed="false" display="flex" items="center" justify="center" bg="gray-100" border="0" text="muted" w="8" h="8" rounded="md" cursor="pointer" hover-bg="primary/10" dark-bg="gray-900"><i class="ri-text-wrap" font-size="15"></i></button>
+                  <button id="pg-wrap-btn" type="button" title="Word wrap" aria-label="Toggle word wrap" aria-pressed="false" display="flex" items="center" justify="center" bg="gray-100" border="0" text="muted" w="8" h="8" rounded="md" cursor="pointer" hover-bg="primary/10" dark-bg="gray-900"><i class="ri-text-wrap" font-size="15"></i></button>
                   <button id="pg-pretty" type="button" title="Prettify (Alt + Shift + F)" aria-label="Prettify code" display="flex" items="center" justify="center" bg="gray-100" border="0" text="muted" w="8" h="8" rounded="md" cursor="pointer" hover-bg="primary/10" dark-bg="gray-900"><i class="ri-magic-line" font-size="15"></i></button>
                   <button id="pg-copy" type="button" title="Copy code" aria-label="Copy code" display="flex" items="center" justify="center" bg="gray-100" border="0" text="muted" w="8" h="8" rounded="md" cursor="pointer" hover-bg="primary/10" dark-bg="gray-900"><i class="ri-file-copy-line" font-size="15"></i></button>
                 </div>
@@ -307,13 +223,22 @@ html,body,h1,h2,h3{font-family:Geist,system-ui,sans-serif!important}
         <!-- ================= Status bar (desktop) ================= -->
         <div id="pg-statusbar" data-m="desktop" data-d="flex" display="flex" items="center" justify="between" gap="3" px="4" border-t="1px" border-color="gray-100" dark-border-color="gray-900" text="muted" font-size="xs" style="min-height:30px;flex:none;flex-wrap:wrap;">
           <div display="flex" items="center" gap="3">
-            
+            <span display="inline-flex" items="center" gap="1.5" role="status" aria-live="polite">
+              <span id="pg-dot" w="2" h="2" rounded="full" bg="#9ca3af" style="display:inline-block;"></span>
+              <span id="pg-status" text="text">Starting…</span>
+            </span>
             <span id="pg-save" text="muted"></span>
           </div>
           <div display="flex" items="center" gap="3">
             <span id="pg-cursor" style="font-variant-numeric:tabular-nums;">Ln 1, Col 1</span>
-            
-            
+            <button id="pg-console-btn" type="button" title="Show console" aria-label="Show console" display="flex" items="center" gap="1.5" bg="transparent" text="muted" px="2" h="6" rounded="md" font-size="xs" cursor="pointer" hover-bg="primary/10">
+              <i class="ri-terminal-box-line" font-size="14"></i>Console
+              <span data-badge-err display="none" bg="#dc2626" text="white" px="1.5" rounded="md" style="font-size:10px;line-height:16px;"></span>
+              <span data-badge-warn display="none" bg="#d97706" text="white" px="1.5" rounded="md" style="font-size:10px;line-height:16px;"></span>
+            </button>
+            <button id="pg-tips-btn" type="button" title="Tips and shortcuts" aria-label="Show tips" display="flex" items="center" gap="1.5" bg="transparent" text="muted" px="2" h="6" rounded="md" font-size="xs" cursor="pointer" hover-bg="primary/10">
+              <i class="ri-lightbulb-line" font-size="14"></i>Tips
+            </button>
           </div>
         </div>
 
@@ -420,7 +345,6 @@ html,body,h1,h2,h3{font-family:Geist,system-ui,sans-serif!important}
         alpine: [{ id: 'starter', title: 'Starter', icon: 'ri-flashlight-line', css: '',
           code: '<div x-data="{ open: false }" p="6" bg="surface" rounded="md" border="0">\n  <h3 font-weight="bold" mb="2">Hello Alpine</h3>\n  <button type="button" @click="open = !open" bg="primary" text="white" px="4" py="2" rounded="md" font-size="sm" font-weight="600" hover-bg="blue-700">Toggle</button>\n  <p x-show="open" text="muted" mt="4">Now you see me.</p>\n</div>\n' }]
       };
-      EX.html.splice.apply(EX.html, [1, 0].concat(window.AT_SHOWCASE || []));
       var EXMAP = {};
       Object.keys(EX).forEach(function (l) { EXMAP[l] = {}; EX[l].forEach(function (e) { EXMAP[l][e.id] = e; }); });
       function exampleItems(l) { return EX[l].map(function (e) { return { value: e.id, label: e.title, icon: e.icon }; }); }
@@ -965,6 +889,7 @@ html,body,h1,h2,h3{font-family:Geist,system-ui,sans-serif!important}
           if (m[0].indexOf('<!--') === 0) { if (!/-->$/.test(m[0])) warn('Comment is never closed', m.index); continue; }
           if (m[1]) {
             if (!new RegExp('</' + m[1] + '\\s*>$', 'i').test(m[0])) warn('<' + m[1].toLowerCase() + '> is never closed', m.index);
+            if (m[1].toLowerCase() === 'script') warn('<script> tags are not executed in the preview', m.index);
             continue;
           }
           var closing = m[2] === '/', name = m[3].toLowerCase();
@@ -1067,17 +992,7 @@ html,body,h1,h2,h3{font-family:Geist,system-ui,sans-serif!important}
         function need(ok, name) { if (!ok) throw new Error(name + ' failed to load. Check your connection.'); }
         function run(lang, code) {
           var b = document.body;
-          if (lang === 'html' || lang === 'alpine') {
-            b.innerHTML = code;
-            // innerHTML does not run scripts, so re-create them.
-            if (lang === 'html') b.querySelectorAll('script').forEach(function (old) {
-              var s = document.createElement('script');
-              [].forEach.call(old.attributes, function (a) { s.setAttribute(a.name, a.value); });
-              s.textContent = old.textContent;
-              old.replaceWith(s);
-            });
-            return;
-          }
+          if (lang === 'html' || lang === 'alpine') { b.innerHTML = code; return; }
           if (lang === 'react') {
             need(window.React && window.ReactDOM && window.Babel, 'React');
             var src = code.replace(/^\s*import[^;\n]*;?\s*$/gm, '').replace(/export\s+default\s+/, 'window.__App=');
@@ -1130,7 +1045,7 @@ html,body,h1,h2,h3{font-family:Geist,system-ui,sans-serif!important}
       var BOOT = '(' + bootstrap.toString() + ')();';
       var CDN = 'https://cdn.jsdelivr.net/npm/';
 
-      function neutralize(lang, html) { return lang === 'alpine' ? String(html).replace(/<script\b/gi, '<script type="text/plain" data-pg-disabled') : html; }
+      function neutralize(lang, html) { return (lang === 'html' || lang === 'alpine') ? String(html).replace(/<script\b/gi, '<script type="text/plain" data-pg-disabled') : html; }
       function absUrl(p) { return new URL(p, location.href).href; }
       var docSeq = 0, currentDoc = '0', built = null, renderId = 0, ackTimer = 0, readyTimer = 0;
 
@@ -1146,7 +1061,7 @@ html,body,h1,h2,h3{font-family:Geist,system-ui,sans-serif!important}
           + '<style id="pg-user-css">' + String(css).replace(/<\/style/gi, '<\\/style') + '</style>'
           + libs
           + '<script>' + BOOT + '</scr' + 'ipt>'
-          + '<script src="' + absUrl('./assets/atomattr-icons/atomattr-icons.js') + '"><\/script><script src="' + absUrl('./dist/atomattr.min.js') + '" defer onload="window.__pgEngine(true)" onerror="window.__pgEngine(false)"></scr' + 'ipt>'
+          + '<script src="' + absUrl('./dist/atomattr.min.js') + '" defer onload="window.__pgEngine(true)" onerror="window.__pgEngine(false)"></scr' + 'ipt>'
           + '</he' + 'ad><body></bo' + 'dy></ht' + 'ml>';
       }
       function fullReload() {
@@ -1161,8 +1076,6 @@ html,body,h1,h2,h3{font-family:Geist,system-ui,sans-serif!important}
       function pushUpdate() {
         if (preview.phase !== 'ready' || !frame.contentWindow) return;
         if (built && built.code === state.code && built.css === state.css && built.lang === state.lang) { preview.rendering = false; renderStatus(); return; }
-        // Scripts need a fresh document, or old listeners and timers pile up.
-        if (built && built.code !== state.code && /<script\b/i.test(built.code)) { fullReload(); return; }
         built = { code: state.code, css: state.css, lang: state.lang };
         preview.rendering = true; renderStatus();
         var id = ++renderId;
@@ -1584,14 +1497,5 @@ html,body,h1,h2,h3{font-family:Geist,system-ui,sans-serif!important}
     })();
     </script>
     <script src="./assets/theme-icon.js" defer></script>
-<script>(()=>{const L={auto:'Auto',light:'GitHub Light',solar:'Solarized Light',onedark:'One Dark',dracula:'Dracula',night:'Night'},sw={auto:'linear-gradient(90deg,#fff 50%,#0d1117 50%)',light:'#fff',solar:'#fdf6e3',onedark:'#282c34',dracula:'#282a36',night:'#0d1117'};
-const $=s=>document.querySelector(s),pane=$('#pg-editor-pane'),btn=$('#ct-btn'),menu=$('#ct-menu'),root=document.documentElement;let cur='auto';try{cur=L[localStorage.getItem('atomattr-code-theme')]?localStorage.getItem('atomattr-code-theme'):'auto'}catch(e){}
-const paint=()=>{const t=cur==='auto'?(root.classList.contains('dark')?'night':'light'):cur;pane.dataset.code=t;pane.toggleAttribute('data-dark',!['light','solar'].includes(t));$('#ct-name').textContent=L[cur];menu.querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',b.dataset.k===cur))};
-menu.innerHTML=Object.keys(L).map(k=>`<button type="button" role="option" data-k="${k}"><s style="background:${sw[k]}"></s>${L[k]}</button>`).join('');
-const open=o=>{menu.hidden=!o;btn.setAttribute('aria-expanded',o)};
-btn.onclick=()=>{open(menu.hidden);if(!menu.hidden)menu.querySelector('[aria-selected=true]').focus()};
-menu.onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;cur=b.dataset.k;try{localStorage.setItem('atomattr-code-theme',cur)}catch(e){}paint();open(false);btn.focus()};
-menu.onkeydown=e=>{const a=[...menu.children],i=a.indexOf(document.activeElement),d={ArrowDown:1,ArrowUp:-1}[e.key];if(d){e.preventDefault();a[(i+d+a.length)%a.length].focus()}if(e.key==='Escape'){open(false);btn.focus()}};
-document.addEventListener('pointerdown',e=>{if(!$('#ct').contains(e.target))open(false)});
-new MutationObserver(paint).observe(root,{attributeFilter:['class']});paint()})()</script><script>document.querySelector('#dd-lang').addEventListener('click',e=>{if(e.target.closest('#dd-lang>button'))document.querySelector('[data-tab=code]').click()},true)</script></body>
+</body>
 </html>
